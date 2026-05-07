@@ -6,15 +6,27 @@ import { signOut } from '../lib/auth-client';
 import {
   LayoutDashboard, Package, ShoppingBag, BarChart3,
   Monitor, Settings, ChevronLeft, ChevronRight,
-  Bell, User, LogOut, Menu, X, Home, Calculator
+  Bell, User, LogOut, Menu, X, Home, Calculator,
+  FileText, Star, Download, Activity, Users, Globe,
+  UserCheck, BellRing, Percent, Truck, Store
 } from 'lucide-react';
 
 const navItems = [
   { path: '/admin', icon: LayoutDashboard, labelKey: 'admin.overview', exact: true },
   { path: '/admin/inventory', icon: Package, labelKey: 'admin.inventory' },
   { path: '/admin/orders', icon: ShoppingBag, labelKey: 'admin.orders' },
+  { path: '/admin/customers', icon: UserCheck, labelKey: 'admin.customers' },
+  { path: '/admin/delivery', icon: Truck, labelKey: 'admin.delivery' },
+  { path: '/admin/promotions', icon: Percent, labelKey: 'admin.promotions' },
+  { path: '/admin/notifications', icon: BellRing, labelKey: 'admin.notifications' },
   { path: '/admin/analytics', icon: BarChart3, labelKey: 'admin.analytics' },
   { path: '/admin/accounting', icon: Calculator, labelKey: 'admin.accounting' },
+  { path: '/admin/content', icon: Globe, labelKey: 'admin.content' },
+  { path: '/admin/reviews', icon: Star, labelKey: 'admin.reviews' },
+  { path: '/admin/import-export', icon: Download, labelKey: 'admin.importExport' },
+  { path: '/admin/users', icon: Users, labelKey: 'admin.users' },
+  { path: '/admin/marketplace', icon: Store, labelKey: 'admin.marketplace' },
+  { path: '/admin/activity-log', icon: Activity, labelKey: 'admin.activityLog' },
   { path: '/pos', icon: Monitor, labelKey: 'admin.pos' },
   { path: '/admin/settings', icon: Settings, labelKey: 'admin.settings' },
 ];

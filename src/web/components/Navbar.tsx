@@ -23,6 +23,8 @@ export default function Navbar() {
   const { setCartOpen, setSearchOpen, menuOpen, setMenuOpen } = useUIStore();
 
   const count = itemCount();
+  const isHomepage = location === '/';
+  const isHero = isHomepage && !scrolled;
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 30);
@@ -104,8 +106,8 @@ export default function Navbar() {
                     <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-emerald-400 rounded-full border-2 border-background" />
                   </div>
                   <div className="flex flex-col leading-none">
-                    <span className="font-display font-black text-[17px] tracking-tight">MARTE</span>
-                    <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-muted-foreground/70">Electronics</span>
+                    <span className={`font-display font-black text-[17px] tracking-tight transition-colors duration-300 ${isHero ? 'text-white' : ''}`}>MARTE</span>
+                    <span className={`text-[9px] font-mono uppercase tracking-[0.2em] transition-colors duration-300 ${isHero ? 'text-white/60' : 'text-muted-foreground/70'}`}>Electronics</span>
                   </div>
                 </motion.div>
               </Link>
@@ -114,7 +116,7 @@ export default function Navbar() {
               <nav className="hidden md:flex items-center">
                 {/* Pill container */}
                 <div className={`flex items-center gap-0.5 px-2 py-1.5 rounded-xl transition-all duration-300 ${
-                  scrolled ? 'bg-transparent' : 'bg-foreground/5'
+                  scrolled ? 'bg-transparent' : isHero ? 'bg-white/8' : 'bg-foreground/5'
                 }`}>
                   {NAV_LINKS.map(({ href, labelKey }) => {
                     const active = location === href;
@@ -122,14 +124,18 @@ export default function Navbar() {
                       <Link key={href} href={href}>
                         <div className="relative px-3.5 py-1.5 cursor-pointer group">
                           <span className={`text-[13px] font-medium transition-colors relative z-10 ${
-                            active ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground'
+                            active
+                              ? isHero ? 'text-white' : 'text-foreground'
+                              : isHero ? 'text-white/60 group-hover:text-white' : 'text-muted-foreground group-hover:text-foreground'
                           }`}>
                             {t(labelKey)}
                           </span>
                           {active && (
                             <motion.div
                               layoutId="nav-pill"
-                              className="absolute inset-0 bg-background rounded-lg shadow-sm border border-border/40"
+                              className={`absolute inset-0 rounded-lg shadow-sm border transition-colors duration-300 ${
+                                isHero ? 'bg-white/10 border-white/15' : 'bg-background border-border/40'
+                              }`}
                               transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
                             />
                           )}
@@ -147,7 +153,9 @@ export default function Navbar() {
                       <Link href="/admin">
                         <div className="relative px-3.5 py-1.5 cursor-pointer group">
                           <span className={`text-[13px] font-medium transition-colors ${
-                            location === '/admin' ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground'
+                            location === '/admin'
+                              ? isHero ? 'text-white' : 'text-foreground'
+                              : isHero ? 'text-white/60 group-hover:text-white' : 'text-muted-foreground group-hover:text-foreground'
                           }`}>
                             {t('nav.admin')}
                           </span>
@@ -156,7 +164,9 @@ export default function Navbar() {
                       <Link href="/pos">
                         <div className="relative px-3.5 py-1.5 cursor-pointer group">
                           <span className={`text-[13px] font-medium transition-colors ${
-                            location === '/pos' ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground'
+                            location === '/pos'
+                              ? isHero ? 'text-white' : 'text-foreground'
+                              : isHero ? 'text-white/60 group-hover:text-white' : 'text-muted-foreground group-hover:text-foreground'
                           }`}>
                             {t('nav.pos')}
                           </span>
@@ -175,7 +185,7 @@ export default function Navbar() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.93 }}
                   onClick={() => setSearchOpen(true)}
-                  className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-foreground/6 transition-colors"
+                  className={`p-2 rounded-xl transition-colors ${isHero ? 'text-white/70 hover:text-white hover:bg-white/10' : 'text-muted-foreground hover:text-foreground hover:bg-foreground/6'}`}
                 >
                   <Search size={17} strokeWidth={1.8} />
                 </motion.button>
@@ -185,7 +195,7 @@ export default function Navbar() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.93 }}
                   onClick={cycleTheme}
-                  className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-foreground/6 transition-colors"
+                  className={`p-2 rounded-xl transition-colors ${isHero ? 'text-white/70 hover:text-white hover:bg-white/10' : 'text-muted-foreground hover:text-foreground hover:bg-foreground/6'}`}
                 >
                   <motion.div
                     key={theme}
@@ -222,14 +232,18 @@ export default function Navbar() {
                 </div>
 
                 {/* Divider */}
-                <div className="w-px h-5 bg-border/60 mx-1.5 hidden sm:block" />
+                <div className={`w-px h-5 mx-1.5 hidden sm:block transition-colors duration-300 ${isHero ? 'bg-white/15' : 'bg-border/60'}`} />
 
                 {/* Cart */}
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.93 }}
                   onClick={() => setCartOpen(true)}
-                  className="relative flex items-center gap-2 pl-2 pr-3 py-2 rounded-xl border border-border/60 hover:border-primary/40 bg-muted/40 hover:bg-primary/5 transition-all text-sm font-medium"
+                  className={`relative flex items-center gap-2 pl-2 pr-3 py-2 rounded-xl border transition-all text-sm font-medium ${
+                    isHero
+                      ? 'border-white/15 hover:border-white/30 bg-white/8 hover:bg-white/12 text-white'
+                      : 'border-border/60 hover:border-primary/40 bg-muted/40 hover:bg-primary/5'
+                  }`}
                 >
                   <div className="relative">
                     <ShoppingCart size={16} strokeWidth={1.8} />
@@ -246,7 +260,7 @@ export default function Navbar() {
                       )}
                     </AnimatePresence>
                   </div>
-                  <span className="hidden sm:block text-[13px] font-medium text-muted-foreground">
+                  <span className={`hidden sm:block text-[13px] font-medium transition-colors duration-300 ${isHero ? 'text-white/70' : 'text-muted-foreground'}`}>
                     {count > 0 ? `${count}` : 'კალათა'}
                   </span>
                 </motion.button>

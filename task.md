@@ -1,17 +1,33 @@
-# Marte — Full Polish Sprint
+# Full Admin Panel Audit
 
-## Tasks
-- [ ] 1. Install deps (better-auth, jspdf, html2canvas, @zxing/browser)
-- [ ] 2. DB schema (products, orders, pos_sales) + auth schema
-- [ ] 3. API: auth routes, products CRUD, orders API
-- [ ] 4. Auth client + useAuth hook
-- [ ] 5. Login page (premium design)
-- [ ] 6. AdminGuard — protect all /admin + /pos routes
-- [ ] 7. ProductCard 3D tilt (all cards)
-- [ ] 8. Skeleton loaders (products, product detail)
-- [ ] 9. Page transitions (AnimatePresence on routes)
-- [ ] 10. Camera barcode scanner component (POS)
-- [ ] 11. Receipt PDF download (jspdf)
-- [ ] 12. Mobile POS improvements
-- [ ] 13. Supabase note in settings (placeholder toggle)
-- [ ] 14. Build check + preview check
+## Pages to audit (16 admin pages + POS):
+1. [ ] /admin (Overview/Dashboard)
+2. [ ] /admin/inventory (Products, Categories, Warehouse)
+3. [ ] /admin/orders
+4. [ ] /admin/customers
+5. [ ] /admin/delivery
+6. [ ] /admin/promotions
+7. [ ] /admin/notifications
+8. [ ] /admin/analytics
+9. [ ] /admin/accounting
+10. [ ] /admin/content
+11. [ ] /admin/reviews
+12. [ ] /admin/import-export
+13. [ ] /admin/users
+14. [ ] /admin/activity-log
+15. [ ] /admin/marketplace (already tested)
+16. [ ] /admin/settings
+17. [ ] /pos
+
+## For each page, test:
+- Page loads without errors
+- All buttons clickable & functional
+- Modals open/close
+- Form inputs work
+- CRUD operations (add/edit/delete)
+- Tab switching
+- Filters/search
+- Any broken UI
+
+## Issues Found:
+(will fill as we go)

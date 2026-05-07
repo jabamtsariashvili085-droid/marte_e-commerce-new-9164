@@ -4,6 +4,7 @@
   "private": true,
   "dependencies": {
     "@ai-sdk/openai": "^3.0.41",
+    "@neondatabase/serverless": "^1.1.0",
     "@radix-ui/react-slot": "^1.2.4",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
@@ -48,6 +49,7 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@typescript/native-preview": "^7.0.0-dev.20260306.1",
+    "@vercel/node": "^5.7.15",
     "@vitejs/plugin-react": "5.1.4",
     "drizzle-kit": "^0.31.9",
     "eslint": "10.0.3",
@@ -69,7 +71,12 @@
     "preview": "bun run build && vite preview",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "wrangler d1 migrations apply DB --local",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "build:vercel": "vite build --config vite.vercel.config.ts",
+    "dev:vercel": "vite --config vite.vercel.config.ts",
+    "db:migrate:pg": "drizzle-kit migrate --config drizzle.vercel.config.ts",
+    "db:generate:pg": "drizzle-kit generate --config drizzle.vercel.config.ts",
+    "db:push:pg": "drizzle-kit push --config drizzle.vercel.config.ts"
   },
   "type": "module"
 }

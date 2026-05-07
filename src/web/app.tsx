@@ -15,6 +15,16 @@ import Orders from "./pages/admin/orders";
 import Analytics from "./pages/admin/analytics";
 import Settings from "./pages/admin/settings";
 import Accounting from "./pages/admin/accounting";
+import Content from "./pages/admin/content";
+import Reviews from "./pages/admin/reviews";
+import ImportExport from "./pages/admin/import-export";
+import ActivityLog from "./pages/admin/activity-log";
+import UsersRoles from "./pages/admin/users";
+import CustomersPage from "./pages/admin/customers";
+import NotificationsPage from "./pages/admin/notifications";
+import PromotionsPage from "./pages/admin/promotions";
+import DeliveryPage from "./pages/admin/delivery";
+import MarketplacePage from "./pages/admin/marketplace";
 import POS from "./pages/pos";
 import SignIn from "./pages/sign-in";
 import { useSession } from "./lib/auth-client";
@@ -81,7 +91,37 @@ function Layout() {
               <AdminGuard><Analytics /></AdminGuard>
             </Route>
             <Route path="/admin/accounting">
-              {() => <Accounting />}
+              <AdminGuard><Accounting /></AdminGuard>
+            </Route>
+            <Route path="/admin/customers">
+              <AdminGuard><CustomersPage /></AdminGuard>
+            </Route>
+            <Route path="/admin/delivery">
+              <AdminGuard><DeliveryPage /></AdminGuard>
+            </Route>
+            <Route path="/admin/promotions">
+              <AdminGuard><PromotionsPage /></AdminGuard>
+            </Route>
+            <Route path="/admin/notifications">
+              <AdminGuard><NotificationsPage /></AdminGuard>
+            </Route>
+            <Route path="/admin/content">
+              <AdminGuard><Content /></AdminGuard>
+            </Route>
+            <Route path="/admin/reviews">
+              <AdminGuard><Reviews /></AdminGuard>
+            </Route>
+            <Route path="/admin/import-export">
+              <AdminGuard><ImportExport /></AdminGuard>
+            </Route>
+            <Route path="/admin/marketplace">
+              <AdminGuard><MarketplacePage /></AdminGuard>
+            </Route>
+            <Route path="/admin/activity-log">
+              <AdminGuard><ActivityLog /></AdminGuard>
+            </Route>
+            <Route path="/admin/users">
+              <AdminGuard><UsersRoles /></AdminGuard>
             </Route>
             <Route path="/admin/settings">
               <AdminGuard><Settings /></AdminGuard>
